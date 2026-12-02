@@ -1,7 +1,25 @@
 # Maquette de la page d'accueil — note de validation
 
 Cabinet Augustyn, présentation du vendredi 4 décembre à 9 h 30.
-Ouvrir `maquette/index.html` dans un navigateur (aucune installation, aucun appel externe).
+Deux versions, en ligne sur https://fabiencollet64.github.io/cloeaugustyn/ (ou `maquette/index.html` et `maquette-2/index.html` en local).
+
+## 0. Les deux versions
+
+Les textes, la structure, le formulaire et le HTML sont identiques. Seule la feuille de style change, ainsi que quelques photos.
+
+| | Version 1 (`maquette/`) | Version 2 (`maquette-2/`) |
+|---|---|---|
+| Impression d'ensemble | Claire et lumineuse | Plus institutionnelle, le vert du logo en aplat |
+| Polices | Source Serif 4 et Source Sans 3 | EB Garamond et Inter |
+| En-tête | Blanc | Vert |
+| Carrousel | Photo en pleine largeur, encart clair posé dessus | Bloc vert à gauche, photo à droite |
+| Domaines | Grille de cartes illustrées | Liste numérotée, une ligne par domaine |
+| Premier rendez-vous | Bandeau vert sur toute la largeur | Encart encadré sur fond blanc |
+| Témoignages | Cartes blanches | Sur fond vert, le plus long mis en avant |
+| Contact | Deux panneaux translucides (vert et blanc) sur le pont en forêt | Un seul panneau clair translucide sur un chemin forestier |
+| Pied de page | Vert foncé | Clair |
+
+La version 2 s'écarte du brief sur un point : les domaines sont en liste et non en grille de cartes. Elle supporte mieux les photos en basse définition, car aucune n'est affichée en pleine largeur.
 
 ## 1. Textes rédigés pour la maquette, à faire valider par la cliente
 
@@ -52,9 +70,9 @@ Deux de ces textes l'engagent et méritent sa lecture attentive : « elle est é
 
 ## 4. Ce qui a été vérifié
 
-- Rendu à 375, 768 et 1440 px, sans débordement horizontal (captures dans `captures/`).
-- Parcours du formulaire dans un navigateur : erreurs sur envoi vide, message « Autre », compteur de caractères, écran de confirmation. Rien n'est envoyé.
-- Contrastes WCAG AA calculés : texte sur fond 12:1, texte secondaire 6,5:1, accent 5,3:1, blanc sur vert 9,1:1.
+- Rendu à 375, 768 et 1440 px, sans débordement horizontal pour les deux versions (captures dans `captures/version-1/` et `captures/version-2/`).
+- Parcours du formulaire dans un navigateur, pour les deux versions : erreurs sur envoi vide, message « Autre », compteur de caractères, écran de confirmation. Rien n'est envoyé.
+- Contrastes WCAG AA calculés (mêmes couleurs dans les deux versions) : texte sur fond 12:1, texte secondaire 6,5:1, accent 5,3:1, blanc sur vert 9,1:1.
 - Une seule balise H1, JSON-LD LegalService / Attorney avec l'adresse, `noindex, nofollow`.
 
 Non vérifié : Safari et Firefox (test sous Chromium uniquement), lecteur d'écran.
@@ -62,7 +80,7 @@ Non vérifié : Safari et Firefox (test sous Chromium uniquement), lecteur d'éc
 ## 5. Repères techniques
 
 - Couleurs : vert du logo `#334E41` (relevé sur le fichier), blanc cassé `#F8F5EF`, anthracite `#2E3133`, accent bronze `#8A5D24`.
-- Polices : Source Serif 4 (titres) et Source Sans 3 (texte), Google Fonts hébergées dans `maquette/fonts/` : aucun appel à Google, ce qui évite la question du consentement.
+- Polices : Google Fonts hébergées dans le dossier `fonts/` de chaque version : aucun appel à Google, ce qui évite la question du consentement.
 - Le numéro de portable n'apparaît nulle part, y compris dans les données structurées.
 - Chaque section de `index.html` est délimitée par un commentaire et correspond à un bloc du CSS, pour la transposition en thème de blocs WordPress.
 - Les liens « En savoir plus » et ceux du pied de page mènent à `page-a-venir.html`.
