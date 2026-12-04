@@ -624,7 +624,7 @@ a:hover { color: var(--vert-fonce); }
 .pied address { margin-bottom: 10px; }
 .pied li + li { margin-top: 6px; }
 .pied__bas { font-size: 15px; }
-.pied__bas p { margin: 0; padding-block: 18px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.pied__bas p { margin: 0; }
 
 /* 11. Apparition : un léger fondu, rien d'autre */
 .js .apparition { opacity: 0; transition: opacity 0.7s ease; }
@@ -838,3 +838,9 @@ mark, .a-valider { background: #FFE98A; color: #2E3133; padding: 0 3px; }
   .grille-deux { grid-template-columns: 1fr 340px; gap: 88px; }
   .grille-deux .portrait { max-width: none; }
 }
+
+/* Signature de l'agence, en bas du pied de page */
+.pied__bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+.pied__bas::before { content: ""; flex: 0 0 100%; margin-bottom: 12px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.pied__bas { padding-bottom: 18px; }
+.pied__agence { font-weight: 600; }

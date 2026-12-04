@@ -22,6 +22,7 @@ Dans la maquette, **le surlignage jaune signale ce qui est à faire valider par 
 | Témoignages | Refaits en carrousel : un avis à la fois dans un panneau translucide (flou + transparence), sur une des photos de forêt du carrousel d'en-tête, floutée et presque monochrome. Flèches, compteur « 1 / 4 », défilement au doigt et au clavier, pas de défilement automatique. La hauteur du panneau suit la longueur de l'avis : le rendu tient avec 3 avis comme avec 15. |
 | Contact | Plus de seconde photo : panneaux translucides posés sur une carte interactive OpenStreetMap (bibliothèque Leaflet hébergée sur le site), teintée aux couleurs du site, repère et étiquette sur le 3 rue Geoffroy-Marie, lien « Voir sur la carte ». Aucun appel à Google Maps, aucun cookie. Sans JavaScript, une image fixe du plan s'affiche à la place. Formulaire inchangé. |
 | Pied de page | Téléphone 06 38 93 50 21 ajouté aux coordonnées (cliquable). Il figure aussi dans le bloc contact. |
+| Signature | « Site réalisé par Collet Marketing » en bas du pied de page, sur toutes les pages. Sans lien pour l'instant : l'adresse du site de l'agence est à fournir. |
 | Menu | Accueil, À propos, Domaines d'intervention, Honoraires, puis le bouton « Prendre contact » (seul accès au contact dans le menu, il mène au formulaire). |
 | Images | Toutes les photos de forêt remplacées (voir point 2). |
 
