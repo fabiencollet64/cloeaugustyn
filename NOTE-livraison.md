@@ -20,9 +20,9 @@ Dans la maquette, **le surlignage jaune signale ce qui est à faire valider par 
 | Domaines | Mise en page inchangée. Chaque « En savoir plus » pointe vers l'ancre du domaine sur la page Domaines d'intervention. |
 | Honoraires | Encart conservé, second bouton « Consulter les honoraires » vers la page Honoraires. |
 | Témoignages | Refaits en carrousel : un avis à la fois dans un panneau translucide (flou + transparence), sur une des photos de forêt du carrousel d'en-tête, floutée et presque monochrome. Flèches, compteur « 1 / 4 », défilement au doigt et au clavier, pas de défilement automatique. La hauteur du panneau suit la longueur de l'avis : le rendu tient avec 3 avis comme avec 15. |
-| Contact | Plus de seconde photo : panneaux translucides posés sur un plan du quartier (image fixe issue d'OpenStreetMap, teintée aux couleurs du site), repère sur le 3 rue Geoffroy-Marie, lien « Voir sur la carte ». Aucun appel à Google Maps, aucun cookie. Formulaire inchangé. |
+| Contact | Plus de seconde photo : panneaux translucides posés sur une carte interactive OpenStreetMap (bibliothèque Leaflet hébergée sur le site), teintée aux couleurs du site, repère et étiquette sur le 3 rue Geoffroy-Marie, lien « Voir sur la carte ». Aucun appel à Google Maps, aucun cookie. Sans JavaScript, une image fixe du plan s'affiche à la place. Formulaire inchangé. |
 | Pied de page | Téléphone 06 38 93 50 21 ajouté aux coordonnées (cliquable). Il figure aussi dans le bloc contact. |
-| Menu | Les entrées mènent désormais aux pages : À propos, Domaines d'intervention, Honoraires, Contact. |
+| Menu | Accueil, À propos, Domaines d'intervention, Honoraires, puis le bouton « Prendre contact » (seul accès au contact dans le menu, il mène au formulaire). |
 | Images | Toutes les photos de forêt remplacées (voir point 2). |
 
 ## 2. Images retenues et sources
@@ -39,7 +39,7 @@ Toutes viennent d'Unsplash (licence Unsplash, usage commercial libre, sans perso
 | Le droit pénal de la famille | `domaine-droit-penal.webp` | Sun shining on forest floor | Janus Clemmensen | https://unsplash.com/photos/jGbSl2lXcoU |
 | Le droit international de la famille | `domaine-droit-international.webp` | Vast green forest | Rhema Kallianpur | https://unsplash.com/photos/t0GpJ2cdJuo |
 | L'état civil et la filiation | `domaine-etat-civil-filiation.webp` | Root-covered path through green forest | Ales Krivec | https://unsplash.com/photos/4k-U1Wp2d00 |
-| Plan du quartier | `carte-cabinet.webp` | Tuiles OpenStreetMap assemblées et teintées | © les contributeurs d'OpenStreetMap (mention affichée sur la carte) | https://www.openstreetmap.org/copyright |
+| Plan du quartier | carte interactive ; `carte-cabinet.webp` en secours sans JavaScript | Tuiles OpenStreetMap | © les contributeurs d'OpenStreetMap (mention affichée sur la carte) | https://www.openstreetmap.org/copyright |
 
 Chaque version mobile du carrousel fait 1000 px de large. Chaque image a un texte alternatif.
 
@@ -112,6 +112,7 @@ Points de déontologie à faire relire par Cloé dans ces textes repris :
 9. Date d'entrée en vigueur (26 janvier 2024) à mettre à jour. La mention « © DocumentsLégaux™ » du modèle d'origine a été retirée.
 
 **Cookies**
+10 bis. La carte charge ses images depuis les serveurs d'OpenStreetMap : pas de cookie, mais l'adresse IP du visiteur leur est transmise. C'est indiqué (surligné) sur la page Gestion des cookies. Si Cloé préfère Google Maps, il faudra un bandeau de consentement ou un chargement au clic.
 10. La maquette ne dépose aucun cookie. Le site actuel liste Google Analytics, Tag Manager, AdSense, Remarketing, Ads Conversion et DoubleClick : à conserver seulement si ces outils sont réinstallés, auquel cas il faudra un bandeau de consentement.
 
 **Mentions légales**

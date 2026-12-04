@@ -1,5 +1,5 @@
 /* Cloé Augustyn — maquette du site
-   1. Menu mobile   2. Carrousel   3. Apparition en fondu   4. Formulaire   5. Carrousel d'avis */
+   1. Menu mobile   2. Carrousel   3. Apparition en fondu   4. Formulaire   5. Carrousel d'avis   6. Carte du cabinet */
 (function () {
   'use strict';
 
@@ -185,5 +185,60 @@
     window.addEventListener('load', majAvis);
     if (cartes.length < 2) avis.querySelector('.avis__commandes').hidden = true;
     majAvis();
+  }
+  /* 6. Carte du cabinet : Leaflet + OpenStreetMap, chargés seulement à l'approche de la section */
+  var carte = document.querySelector('[data-carte]');
+  if (carte && 'IntersectionObserver' in window) {
+    var base = (document.currentScript || document.querySelector('script[src*="script.js"]')).src.replace(/js\/script\.js.*$/, '');
+    var lancerCarte = function () {
+      var L = window.L;
+      var point = [parseFloat(carte.dataset.lat), parseFloat(carte.dataset.lon)];
+      var plan = L.map(carte, {
+        center: point, zoom: 17, minZoom: 13, maxZoom: 19,
+        scrollWheelZoom: false,            /* la molette fait défiler la page, pas la carte */
+        dragging: !L.Browser.mobile,       /* au doigt, la page défile ; « Voir sur la carte » ouvre le plan complet */
+        zoomControl: false
+      });
+      L.control.zoom({ position: 'bottomleft', zoomInTitle: 'Zoomer', zoomOutTitle: 'Dézoomer' }).addTo(plan);
+      plan.attributionControl.setPrefix(false);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, detectRetina: true,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">les contributeurs d’OpenStreetMap</a>'
+      }).addTo(plan);
+      L.marker(point, {
+        icon: L.divIcon({ className: 'carte-repere', iconSize: [30, 30], iconAnchor: [15, 36] }),
+        alt: carte.dataset.libelle, keyboard: false
+      }).addTo(plan).bindTooltip(carte.dataset.libelle, { permanent: true, direction: 'top', offset: [0, -40], className: 'carte-etiquette' });
+
+      /* Sur ordinateur la carte occupe le fond de la section : on place le cabinet
+         dans la zone libre, sous le panneau des coordonnées. Sinon, il est centré. */
+      var cadrer = function () {
+        plan.invalidateSize();
+        var c = carte.getBoundingClientRect();
+        var infos = document.querySelector('.contact__infos').getBoundingClientRect();
+        var cible = [c.width / 2, c.height / 2];
+        if (getComputedStyle(carte).position === 'absolute') {
+          cible = [infos.left + infos.width / 2 - c.left, infos.bottom - c.top + (c.bottom - infos.bottom) / 2 + 30];
+        }
+        plan.setView(point, plan.getZoom(), { animate: false });
+        plan.panBy([c.width / 2 - cible[0], c.height / 2 - cible[1]], { animate: false });
+      };
+      cadrer();
+      var attente;
+      window.addEventListener('resize', function () { clearTimeout(attente); attente = setTimeout(cadrer, 200); });
+      carte.classList.add('est-active');
+    };
+    var veilleCarte = new IntersectionObserver(function (entrees) {
+      if (!entrees[0].isIntersecting) return;
+      veilleCarte.disconnect();
+      var feuille = document.createElement('link');
+      feuille.rel = 'stylesheet'; feuille.href = base + 'vendor/leaflet/leaflet.css';
+      document.head.appendChild(feuille);
+      var script = document.createElement('script');
+      script.src = base + 'vendor/leaflet/leaflet.js';
+      script.onload = lancerCarte;
+      document.head.appendChild(script);
+    }, { rootMargin: '600px 0px' });
+    veilleCarte.observe(carte);
   }
 })();

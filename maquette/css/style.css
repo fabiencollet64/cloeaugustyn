@@ -483,6 +483,46 @@ a:hover { color: var(--vert-fonce); }
 .contact__credit a { color: inherit; }
 .contact__grille { display: grid; gap: 20px; align-items: start; padding-block: 28px var(--espace-section); }
 
+/* Carte interactive (Leaflet + OpenStreetMap) : teinte douce, accordée au site */
+.contact__carte.est-active .contact__plan,
+.contact__carte.est-active .contact__credit { display: none; }
+.contact__carte .leaflet-container { position: absolute; inset: 0; background: #ECEDE4; font: inherit; }
+.contact__carte .leaflet-tile-pane { filter: grayscale(0.88) sepia(0.1) hue-rotate(50deg) contrast(0.9) brightness(1.09); }
+.contact__carte .leaflet-control-attribution { font-size: 12px; background: rgba(255, 255, 255, 0.85); color: var(--texte); }
+.contact__carte .leaflet-control-attribution a { color: inherit; }
+.contact__carte .leaflet-bar { border: 1px solid var(--filet); border-radius: 2px; box-shadow: none; }
+.contact__carte .leaflet-bar a { color: var(--vert-fonce); border-radius: 0; }
+.carte-repere { position: relative; }
+.carte-repere::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 30px; height: 30px;
+  background: var(--vert);
+  border: 3px solid var(--blanc);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 6px rgba(38, 59, 49, 0.35);
+}
+.carte-repere::after {
+  content: "";
+  position: absolute;
+  left: 11px; top: 11px;
+  width: 8px; height: 8px;
+  background: var(--blanc);
+  border-radius: 50%;
+}
+.contact__carte .carte-etiquette {
+  padding: 7px 12px;
+  background: var(--blanc);
+  border: 1px solid var(--filet);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(38, 59, 49, 0.12);
+  font: 600 14.5px/1.3 var(--corps);
+  color: var(--vert-fonce);
+}
+.contact__carte .carte-etiquette::before { display: none; }
+
 .contact__infos,
 .contact__formulaire {
   padding: 28px 22px;
@@ -785,7 +825,10 @@ mark, .a-valider { background: #FFE98A; color: #2E3133; padding: 0 3px; }
   .avis__carte blockquote p { font-size: 22px; }
 
   /* Le plan passe en fond de section ; le repère est placé dans la colonne de gauche, sous les coordonnées */
-  .contact__carte { position: absolute; inset: 0; height: auto; z-index: -1; }
+  .contact__carte { position: absolute; inset: 0; height: auto; z-index: 0; }
+  /* Les panneaux passent devant la carte, qui reste manipulable dans les zones libres */
+  .contact__grille { position: relative; z-index: 1; pointer-events: none; }
+  .contact__infos, .contact__formulaire { pointer-events: auto; }
   .contact__plan { left: 24%; top: 76%; width: 180%; }
   .contact__grille { grid-template-columns: 5fr 7fr; gap: 28px; padding-block: var(--espace-section); }
   .contact__infos, .contact__formulaire { padding: 44px 42px; }
