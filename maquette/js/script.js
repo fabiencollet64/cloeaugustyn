@@ -1,5 +1,5 @@
-/* Cabinet Augustyn — maquette de la page d'accueil
-   1. Menu mobile   2. Carrousel   3. Apparition en fondu   4. Formulaire */
+/* Cloé Augustyn — maquette du site
+   1. Menu mobile   2. Carrousel   3. Apparition en fondu   4. Formulaire   5. Carrousel d'avis */
 (function () {
   'use strict';
 
@@ -156,5 +156,34 @@
       legende.hidden = false;
       formulaire.querySelector('#nom').focus();
     });
+  }
+  /* 5. Carrousel d'avis : piste à défilement horizontal (doigt, souris, clavier, boutons) */
+  var avis = document.querySelector('[data-avis]');
+  if (avis) {
+    var piste = avis.querySelector('.avis__piste');
+    var cartes = piste.querySelectorAll('.avis__carte');
+    var precedent = avis.querySelector('[data-avis-precedent]');
+    var suivant = avis.querySelector('[data-avis-suivant]');
+    var courantAvis = avis.querySelector('[data-avis-courant]');
+    avis.querySelector('[data-avis-total]').textContent = cartes.length;
+
+    var indexAvis = function () { return Math.round(piste.scrollLeft / piste.clientWidth); };
+    var majAvis = function () {
+      var i = indexAvis();
+      courantAvis.textContent = i + 1;
+      precedent.disabled = i <= 0;
+      suivant.disabled = i >= cartes.length - 1;
+      if (cartes[i]) piste.style.height = cartes[i].offsetHeight + 'px';
+    };
+    var allerAvis = function (i) {
+      piste.scrollTo({ left: i * piste.clientWidth, behavior: mouvementReduit ? 'auto' : 'smooth' });
+    };
+    precedent.addEventListener('click', function () { allerAvis(indexAvis() - 1); });
+    suivant.addEventListener('click', function () { allerAvis(indexAvis() + 1); });
+    piste.addEventListener('scroll', function () { window.requestAnimationFrame(majAvis); });
+    window.addEventListener('resize', majAvis);
+    window.addEventListener('load', majAvis);
+    if (cartes.length < 2) avis.querySelector('.avis__commandes').hidden = true;
+    majAvis();
   }
 })();

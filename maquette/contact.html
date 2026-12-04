@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Préproduction : à retirer à la mise en ligne -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Contact | Cloé Augustyn, avocate en droit de la famille à Paris 9e</title>
+  <meta name="description" content="Contacter Maître Cloé Augustyn, avocate en droit de la famille : formulaire de demande, téléphone et adresse du cabinet, 3 rue Geoffroy-Marie, 75009 Paris.">
+
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ==========================================================
+       EN-TÊTE (commun à toutes les pages)
+       ========================================================== -->
+  <header class="entete" id="haut">
+    <div class="conteneur entete__barre">
+      <a class="marque" href="index.html" aria-label="Cloé Augustyn, avocate en droit de la famille : retour à l’accueil">
+        <img class="marque__logo" src="images/logo-cloe-augustyn-96.webp" srcset="images/logo-cloe-augustyn-96.webp 1x, images/logo-cloe-augustyn-192.webp 2x" width="48" height="48" alt="">
+        <span class="marque__texte">
+          <span class="marque__nom">Cloé Augustyn</span>
+          <span class="marque__metier">Avocate en droit de la famille</span>
+        </span>
+      </a>
+
+      <button class="entete__bascule" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="entete__bascule-barres" aria-hidden="true"></span>
+        <span class="lecteur-ecran">Menu</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <ul class="menu__liste">
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="domaines-intervention.html">Domaines d’intervention</a></li>
+          <li><a href="honoraires.html">Honoraires</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+        <a class="bouton bouton--plein menu__bouton" href="#formulaire">Prendre contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- Titre de page -->
+    <div class="page-entete">
+      <div class="conteneur">
+        <p class="fil"><a href="index.html">Accueil</a> · Contact</p>
+        <h1>Contact</h1>
+        <p class="page-entete__chapo">Décrivez votre situation en quelques lignes à l’aide du formulaire. Chaque demande est lue avec attention.</p>
+      </div>
+    </div>
+
+    <!-- ==========================================================
+         CONTACT : panneaux en transparence sur le plan du quartier
+         ========================================================== -->
+    <section class="contact" id="contact" aria-label="Coordonnées et formulaire">
+      <div class="contact__carte">
+        <div class="contact__plan">
+          <picture>
+            <source media="(max-width: 700px)" srcset="images/carte-cabinet-1200.webp">
+            <img src="images/carte-cabinet.webp" width="2400" height="2400" alt="Plan du quartier : le cabinet se situe 3 rue Geoffroy-Marie, entre la rue Richer et la rue de Montyon, près des stations Cadet et Grands Boulevards" loading="lazy">
+          </picture>
+          <span class="contact__repere" aria-hidden="true"></span>
+        </div>
+        <p class="contact__credit">© <a href="https://www.openstreetmap.org/copyright" rel="noopener">les contributeurs d’OpenStreetMap</a></p>
+      </div>
+
+      <div class="conteneur contact__grille">
+        <div class="contact__infos apparition">
+          <h2 class="contact__premier">Adresse du cabinet</h2>
+          <address>
+            Maître Cloé Augustyn<br>
+            3 rue Geoffroy-Marie<br>
+            75009 Paris
+          </address>
+          <p class="contact__telephone"><a href="tel:+33638935021">06 38 93 50 21</a></p>
+          <p class="contact__acces">Les locaux sont accessibles notamment depuis les stations Cadet (ligne&nbsp;7) et Grands Boulevards (ligne&nbsp;9).</p>
+          <p class="contact__acces">Le cabinet reçoit uniquement sur rendez-vous.</p>
+          <p class="contact__voir"><a class="lien-fleche" href="https://www.openstreetmap.org/?mlat=48.87331&amp;mlon=2.34334#map=18/48.87331/2.34334" rel="noopener">Voir sur la carte</a></p>
+        </div>
+
+        <div class="contact__formulaire apparition" id="formulaire">
+          <h2 id="titre-formulaire">Votre demande</h2>
+          <p class="formulaire__legende">Les champs marqués d’un astérisque (<span aria-hidden="true">*</span>) sont obligatoires.</p>
+
+          <form class="formulaire" action="#" method="post" novalidate aria-labelledby="titre-formulaire">
+            <div class="champ">
+              <label for="nom">Nom <span class="champ__requis" aria-hidden="true">*</span></label>
+              <input type="text" id="nom" name="nom" autocomplete="name" required>
+              <p class="champ__erreur" id="erreur-nom" hidden>Indiquez votre nom.</p>
+            </div>
+
+            <div class="champ-ligne">
+              <div class="champ">
+                <label for="email">E-mail <span class="champ__requis" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+                <p class="champ__erreur" id="erreur-email" hidden>Indiquez une adresse e-mail valide.</p>
+              </div>
+              <div class="champ">
+                <label for="telephone">Téléphone <span class="champ__option">(facultatif)</span></label>
+                <input type="tel" id="telephone" name="telephone" autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="champ-ligne">
+              <div class="champ">
+                <label for="domaine">Domaine concerné <span class="champ__requis" aria-hidden="true">*</span></label>
+                <select id="domaine" name="domaine" required aria-describedby="message-autre">
+                  <option value="">Choisir un domaine</option>
+                  <option>Le couple et la séparation</option>
+                  <option>Les enfants et l’autorité parentale</option>
+                  <option>Le droit pénal de la famille</option>
+                  <option>Le droit international de la famille</option>
+                  <option>L’état civil et la filiation</option>
+                  <option value="autre">Autre</option>
+                </select>
+                <p class="champ__erreur" id="erreur-domaine" hidden>Choisissez le domaine concerné.</p>
+              </div>
+              <div class="champ">
+                <label for="urgence">Degré d’urgence <span class="champ__requis" aria-hidden="true">*</span></label>
+                <select id="urgence" name="urgence" required>
+                  <option value="">Choisir</option>
+                  <option>Aucune échéance particulière</option>
+                  <option>Une échéance dans le mois</option>
+                  <option>Une échéance dans la semaine</option>
+                  <option>Une audience ou une convocation est déjà fixée</option>
+                </select>
+                <p class="champ__erreur" id="erreur-urgence" hidden>Indiquez le degré d’urgence.</p>
+              </div>
+            </div>
+
+            <p class="formulaire__note" id="message-autre" role="status" hidden>Je ne suis peut-être pas la mieux placée pour vous accompagner sur ce sujet, mais je lirai votre message avec attention.</p>
+
+            <div class="champ">
+              <label for="situation">Votre situation en quelques lignes <span class="champ__requis" aria-hidden="true">*</span></label>
+              <textarea id="situation" name="situation" rows="5" maxlength="500" required aria-describedby="compteur-situation"></textarea>
+              <p class="champ__aide" id="compteur-situation"><span data-compteur>0</span> / 500 caractères</p>
+              <p class="champ__erreur" id="erreur-situation" hidden>Décrivez votre situation en quelques lignes.</p>
+            </div>
+
+            <div class="champ champ--case">
+              <input type="checkbox" id="accord-honoraire" name="accord-honoraire" required>
+              <label for="accord-honoraire">J’ai bien noté que le premier rendez-vous est facturé 250&nbsp;€&nbsp;HT (300&nbsp;€&nbsp;TTC). <span class="champ__requis" aria-hidden="true">*</span></label>
+              <p class="champ__erreur" id="erreur-accord-honoraire" hidden>Cochez cette case pour envoyer votre demande.</p>
+            </div>
+
+            <div class="champ champ--case">
+              <input type="checkbox" id="rgpd" name="rgpd" required>
+              <label for="rgpd">J’autorise Maître Cloé Augustyn à enregistrer mes données afin de pouvoir me recontacter. Pour en savoir plus, je consulte la <a href="politique-de-confidentialite.html">politique de confidentialité</a>. <span class="champ__requis" aria-hidden="true">*</span></label>
+              <p class="champ__erreur" id="erreur-rgpd" hidden>Votre accord est nécessaire pour traiter votre demande.</p>
+            </div>
+
+            <button class="bouton bouton--plein formulaire__envoi" type="submit">Envoyer ma demande</button>
+          </form>
+
+          <!-- Affiché à la place du formulaire après validation (maquette : rien n'est envoyé) -->
+          <div class="formulaire__confirmation" tabindex="-1" hidden>
+            <p class="formulaire__confirmation-titre">Votre demande a bien été enregistrée</p>
+            <p>Elle sera lue avec attention. Une réponse vous sera adressée par e-mail.</p>
+            <p class="formulaire__maquette">Maquette&nbsp;: aucun message n’a été envoyé.</p>
+            <button class="bouton bouton--contour" type="button" data-retour>Revenir au formulaire</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================
+       PIED DE PAGE (commun à toutes les pages)
+       ========================================================== -->
+  <footer class="pied">
+    <div class="conteneur pied__grille">
+      <div class="pied__marque">
+        <img src="images/logo-cloe-augustyn-96.webp" width="56" height="56" alt="" loading="lazy">
+        <p><strong>Maître Cloé Augustyn</strong><br>Avocate en droit de la famille<br>Barreau de Paris</p>
+      </div>
+
+      <div>
+        <p class="pied__titre">Coordonnées</p>
+        <address>3 rue Geoffroy-Marie<br>75009 Paris<br><a href="tel:+33638935021">06 38 93 50 21</a></address>
+        <p><a href="#formulaire">Prendre contact par le formulaire</a></p>
+      </div>
+
+      <nav aria-label="Pied de page">
+        <p class="pied__titre">Informations</p>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="politique-de-confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="gestion-des-cookies.html">Gestion des cookies</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="conteneur pied__bas">
+      <p>© 2026 Cloé Augustyn</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
