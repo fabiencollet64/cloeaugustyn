@@ -232,10 +232,10 @@
       if (!entrees[0].isIntersecting) return;
       veilleCarte.disconnect();
       var feuille = document.createElement('link');
-      feuille.rel = 'stylesheet'; feuille.href = base + 'vendor/leaflet/leaflet.css';
+      feuille.rel = 'stylesheet'; feuille.href = base + 'vendor/leaflet/leaflet.css?v=1.9.4';
       document.head.appendChild(feuille);
       var script = document.createElement('script');
-      script.src = base + 'vendor/leaflet/leaflet.js';
+      script.src = base + 'vendor/leaflet/leaflet.js?v=1.9.4';
       script.onload = lancerCarte;
       document.head.appendChild(script);
     }, { rootMargin: '600px 0px' });
