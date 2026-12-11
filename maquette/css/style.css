@@ -644,10 +644,13 @@ a:hover { color: var(--vert-fonce); }
 .menu__liste a[aria-current="page"] { color: var(--vert); font-weight: 600; }
 
 /* 13. Pages intérieures */
-.page-entete { padding-block: 44px 40px; background: var(--fond); border-bottom: 1px solid var(--filet); }
-.page-entete__chapo { max-width: 720px; margin: 16px 0 0; font-size: 1.06em; color: var(--texte-doux); }
-.fil { margin: 0 0 14px; font-size: 15px; color: var(--texte-doux); }
+/* Bandeau de titre : fond vert (celui des boutons) et texte blanc, en alternance avec l'en-tête blanc */
+.page-entete { padding-block: 44px 40px; background: var(--vert); color: var(--blanc); }
+.page-entete h1 { color: var(--blanc); }
+.page-entete__chapo { max-width: 720px; margin: 16px 0 0; font-size: 1.06em; color: var(--blanc); }
+.fil { margin: 0 0 14px; font-size: 15px; color: var(--blanc); }
 .fil a { color: inherit; }
+.page-entete :focus-visible { outline-color: var(--accent-clair); }
 
 .texte { max-width: 760px; }
 .texte h2 { margin: 1.9em 0 0.6em; }
@@ -681,7 +684,7 @@ a:hover { color: var(--vert-fonce); }
 .grille-deux { display: grid; gap: 40px; }
 .portrait { margin: 0; max-width: 320px; }
 .parcours { margin: 0 0 1em; padding: 0; list-style: none; }
-.parcours li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--filet); margin: 0; }
+.parcours li { display: grid; grid-template-columns: 132px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--filet); margin: 0; }
 .parcours li:last-child { border-bottom: 1px solid var(--filet); }
 .parcours span:first-child { font-weight: 600; color: var(--vert-fonce); }
 
@@ -698,8 +701,6 @@ a:hover { color: var(--vert-fonce); }
 .depliant__corps { padding: 4px 2px 22px; }
 .depliant__corps h4 { margin: 1.3em 0 0.45em; font-size: 18px; }
 .depliant__corps > :first-child { margin-top: 0; }
-.conseil { padding: 16px 18px; background: var(--fond); border-left: 3px solid var(--accent); }
-.conseil strong { display: block; margin-bottom: 4px; font-family: var(--titres); color: var(--vert-fonce); }
 .faq__question { font-family: var(--corps); font-weight: 600; }
 .texte--legal h3 { font-size: 19px; }
 .texte--legal .intertitre { margin: 1.3em 0 0.4em; color: var(--vert-fonce); }
